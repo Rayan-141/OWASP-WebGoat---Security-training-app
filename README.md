@@ -1,0 +1,115 @@
+# WebGoat STQA Project
+
+**Project:** WebGoat Quality Assurance & Automation Framework  
+**Case study:** 52 — OWASP WebGoat, Security Training Application  
+**Purpose:** demonstrate functional UI automation, a Cypress scenario, JMeter load plans, reporting, evidence, QA documents and a Jenkins pipeline.
+
+## What the assignment requires
+
+1. Six Selenium scenarios using Page Object Model (POM).
+2. One Cypress scenario.
+3. Three JMeter load-test scenarios.
+4. Extent HTML reports.
+5. Screenshots and execution logs.
+6. A defect report.
+7. A requirements traceability matrix (RTM).
+8. A Jenkins pipeline.
+
+## Run the local application
+
+Docker Desktop must be running. Start WebGoat from this project directory:
+
+```sh
+docker compose up -d
+```
+
+Open WebGoat at <http://127.0.0.1:8090/WebGoat/>. WebWolf is available at <http://127.0.0.1:9091/WebWolf/>. The ports are bound to loopback so the intentionally vulnerable training application is not exposed on the network. Port 8080 belongs to an existing Jenkins container, so WebGoat uses host port 8090.
+
+Stop it and preserve its local data with:
+
+```sh
+docker compose stop
+```
+
+Start it again with `docker compose start`. Removing the container also removes its in-container training data.
+
+The WebGoat image is pinned by digest to the image inspected for this project (WebGoat 2026.5). The upstream image health check expects `curl`, which is absent in the image; Compose disables that misleading check. Verify availability from the Mac with:
+
+```sh
+curl -I http://127.0.0.1:8090/WebGoat/
+```
+
+An HTTP redirect to the login page is a normal response.
+
+## Technology plan
+
+| Tool | Role |
+|---|---|
+| Java 21 | Selenium automation language (recommended in the assignment PDF) |
+| Maven | Java dependencies and build lifecycle |
+| Selenium WebDriver | Browser automation for six UI scenarios |
+| TestNG | Test organization, assertions and lifecycle hooks |
+| Page Object Model | Keep page locators and browser actions out of test intent |
+| Cypress | One JavaScript browser scenario |
+| Apache JMeter | Three controlled load profiles against the local app |
+| ExtentReports | Readable HTML results for Selenium execution |
+| Jenkins | Repeatable CI pipeline |
+| Docker Compose | Local WebGoat runtime |
+
+## Run the automation
+
+Use Java 21 for Maven. On this Apple Silicon Mac, Homebrew installed Java 21 without changing the system-wide Java default:
+
+```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+mvn -f selenium-automation/pom.xml clean test
+```
+
+The six Selenium tests create a fresh headless Chrome session per scenario. The run writes an Extent report to `reports/extent/ExtentReport.html`, screenshots to `screenshots/`, and execution messages to `logs/selenium-execution.log`.
+
+Run Cypress (the project script selects Chrome):
+
+```sh
+cd cypress-automation
+npm ci
+env -u ELECTRON_RUN_AS_NODE npm run cy:run
+```
+
+The `env -u` only clears an inherited setting for that Cypress command; it does not edit shell configuration. If that variable is not set on another machine, `npm run cy:run` is sufficient.
+
+JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/README.md). Actual measurements from the first run are in [`documentation/PERFORMANCE_RESULTS.md`](documentation/PERFORMANCE_RESULTS.md).
+
+## Presentation and viva materials
+
+- [`WebGoat-Case-52-Presentation.pptx`](outputs/webgoat-case52/WebGoat-Case-52-Presentation.pptx) — presentation-ready overview and measured results.
+- [`Test-Cases.xlsx`](outputs/webgoat-case52/Test-Cases.xlsx) — six Selenium, one Cypress and three JMeter cases with evidence paths.
+- [`Traceability-and-Results.xlsx`](outputs/webgoat-case52/Traceability-and-Results.xlsx) — requirements mapped to tests and run results.
+- [`Defect-Report.xlsx`](outputs/webgoat-case52/Defect-Report.xlsx) — defect register; no confirmed product defect was observed in the executed scope.
+- [`PRESENTATION_AND_VIVA.md`](documentation/PRESENTATION_AND_VIVA.md) — detailed concepts, architecture, code locations, test flow, demo steps and 25 viva answers.
+- [`CODE_WALKTHROUGH.md`](documentation/CODE_WALKTHROUGH.md) — beginner-level walkthrough of a Selenium test and the POM code.
+- [`START_TO_FINISH_GUIDE.md`](documentation/START_TO_FINISH_GUIDE.md) — simple run commands, live demo order, pass/fail interpretation, test case explanations, file map, and plain-language terms.
+
+## Jenkins prerequisites
+
+The Jenkins agent needs Java 21, Maven, Node.js/npm, Chrome and JMeter 5.6.3+ on its PATH. It must be able to reach the `WEBGOAT_BASE_URL` parameter; a containerized agent may need to share a Docker network with WebGoat. The higher JMeter profiles are optional in Jenkins because they use more local resources.
+
+## Important test boundary
+
+WebGoat is intentionally vulnerable. Keep UI, security-learning and load traffic on this local instance or another explicitly authorized instance. The JMeter profiles must stay small and local; these are class-project demonstrations, not capacity claims about production WebGoat.
+
+## Project layout
+
+```text
+selenium-automation/  Java, Maven, Selenium, TestNG, POM and ExtentReports
+cypress-automation/   One Cypress end-to-end scenario
+jmeter/               Three JMeter test plans and run instructions
+documentation/        Test plan, test cases, defect report, RTM and viva notes
+reports/              Generated HTML and JMeter reports
+screenshots/          Test execution evidence
+logs/                 Test execution logs
+compose.yaml          Local WebGoat service
+Jenkinsfile           CI pipeline and optional full load profiles
+```
+
+The scenarios and selectors will be based on the installed WebGoat UI, not guessed from an older demo. Account-specific values will be kept out of source control.

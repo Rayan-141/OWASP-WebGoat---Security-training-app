@@ -1,0 +1,16 @@
+services:
+  webgoat:
+    # Pin the image currently running locally so the training app does not
+    # silently change when the upstream `latest` tag moves.
+    image: webgoat/webgoat@sha256:95c23e70502d0e0e11a826a73889e2ca93f965171202c17c0c59353ba67be86a
+    container_name: webgoat-stqa
+    ports:
+      - "127.0.0.1:8090:8080"
+      - "127.0.0.1:9091:9090"
+    environment:
+      TZ: Asia/Kolkata
+    restart: unless-stopped
+    # The upstream image health check calls curl, which is not installed in
+    # this image. The app itself starts normally; verify it from the host.
+    healthcheck:
+      disable: true

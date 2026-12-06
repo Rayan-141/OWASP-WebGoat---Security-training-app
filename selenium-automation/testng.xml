@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="WebGoat STQA Suite" verbose="1" parallel="false">
+    <listeners>
+        <listener class-name="edu.stqa.listeners.ExtentTestListener"/>
+    </listeners>
+    <test name="Public WebGoat UI scenarios">
+        <classes><class name="edu.stqa.tests.WebGoatSmokeTests"/></classes>
+    </test>
+</suite>

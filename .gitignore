@@ -1,0 +1,26 @@
+# Java / Maven
+**/target/
+*.class
+
+# Local credentials and per-machine config
+.env
+selenium-automation/src/test/resources/config.local.properties
+
+# Generated evidence and reports
+# These are assignment deliverables, so keep generated output available for review.
+
+# Cypress generated artifacts
+cypress-automation/node_modules/
+cypress-automation/cypress/videos/
+cypress-automation/cypress/screenshots/
+
+# Local run diagnostics and presentation-builder scratch material
+jmeter.log
+/tools/
+/outputs/**/previews/
+*.inspect.ndjson
+
+# Editor / OS files
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,34 @@
+{
+  "GET WebGoat login" : {
+    "transaction" : "GET WebGoat login",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 12.375000000000004,
+    "medianResTime" : 7.0,
+    "minResTime" : 4.0,
+    "maxResTime" : 121.0,
+    "pct1ResTime" : 22.0,
+    "pct2ResTime" : 44.94999999999999,
+    "pct3ResTime" : 98.71000000000026,
+    "throughput" : 10.514141520344864,
+    "receivedKBytesPerSec" : 21.921574361265904,
+    "sentKBytesPerSec" : 1.3553385553569552
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 12.375000000000004,
+    "medianResTime" : 7.0,
+    "minResTime" : 4.0,
+    "maxResTime" : 121.0,
+    "pct1ResTime" : 22.0,
+    "pct2ResTime" : 44.94999999999999,
+    "pct3ResTime" : 98.71000000000026,
+    "throughput" : 10.514141520344864,
+    "receivedKBytesPerSec" : 21.921574361265904,
+    "sentKBytesPerSec" : 1.3553385553569552
+  }
+}

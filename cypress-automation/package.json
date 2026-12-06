@@ -1,0 +1,13 @@
+{
+  "name": "webgoat-stqa-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress scenario for the local OWASP WebGoat STQA project",
+  "scripts": {
+    "cy:run": "cypress run --browser chrome",
+    "cy:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "16.3.0"
+  }
+}
