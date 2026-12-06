@@ -4,6 +4,8 @@
 **Case study:** 52 — OWASP WebGoat, Security Training Application  
 **Purpose:** demonstrate functional UI automation, a Cypress scenario, JMeter load plans, reporting, evidence, QA documents and a Jenkins pipeline.
 
+**Project website:** [Open the STQA project dashboard](https://rayan-141.github.io/OWASP-WebGoat---Security-training-app/) (available after GitHub Pages is enabled for this repository). The site includes a Jenkins pipeline walkthrough and the committed HTML reports.
+
 ## What the assignment requires
 
 1. Six Selenium scenarios using Page Object Model (POM).
@@ -93,6 +95,8 @@ JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/R
 ## Jenkins prerequisites
 
 The Jenkins agent needs Java 21, Maven, Node.js/npm, Chrome and JMeter 5.6.3+ on its PATH. It must be able to reach the `WEBGOAT_BASE_URL` parameter; a containerized agent may need to share a Docker network with WebGoat. The higher JMeter profiles are optional in Jenkins because they use more local resources.
+
+See [`JENKINS_PIPELINE_GUIDE.md`](documentation/JENKINS_PIPELINE_GUIDE.md) for the beginner step-by-step setup, stage explanations, parameters, build result interpretation and troubleshooting. The pipeline source is [`Jenkinsfile`](Jenkinsfile). It is ready to be selected by a Jenkins Pipeline job; login and job creation are separate from this repository.
 
 ## Important test boundary
 

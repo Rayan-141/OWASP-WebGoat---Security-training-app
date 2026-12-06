@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="OWASP WebGoat STQA case study project, automated testing, Jenkins pipeline and reports.">
+  <title>WebGoat STQA | Project Dashboard</title>
+  <style>
+    :root{color-scheme:light;--ink:#14213d;--muted:#52627a;--blue:#1769aa;--teal:#087f75;--paper:#f3f7fb;--line:#d9e3ed}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:52px max(24px,calc((100vw - 1080px)/2)) 44px}
+    header p{max-width:740px;color:#e4eff8}header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:.3em 0}
+    main{max-width:1080px;margin:28px auto;padding:0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+    .card{background:white;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:0 5px 18px #19324a0a}.card h2{margin:0 0 8px;font-size:1.15rem}.card p{color:var(--muted);margin:0 0 12px}
+    a{color:var(--blue);font-weight:650}.pill{display:inline-block;border-radius:99px;background:#e2f3f0;color:#075d56;padding:4px 11px;font-size:.86rem;font-weight:700}
+    .flow{margin:20px 0 28px;background:#eaf1f7;border-radius:12px;padding:18px 20px}.flow strong{color:#075d56}footer{max-width:1080px;margin:25px auto;padding:0 22px 36px;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header><span class="pill">Case Study 52 · STQA</span><h1>WebGoat Quality Assurance Project</h1><p>A student-friendly guide to the project, its test automation, Jenkins pipeline, reports, and presentation material.</p></header>
+  <main>
+    <section class="flow"><strong>Project flow:</strong> WebGoat app → Selenium and Cypress UI checks → JMeter load profiles → reports and evidence → Jenkins pipeline.</section>
+    <section class="grid" aria-label="Project resources">
+      <article class="card"><h2>Jenkins pipeline</h2><p>Pipeline stages, setup steps, required tools, parameters, pass/fail checks and common fixes.</p><a href="jenkins-pipeline.html">Read the Jenkins guide →</a></article>
+      <article class="card"><h2>Extent test report</h2><p>Open the saved Selenium execution report from the project evidence.</p><a href="reports/extent/ExtentReport.html">View ExtentReport.html →</a></article>
+      <article class="card"><h2>JMeter dashboards</h2><p>Compare the baseline, normal and higher load test reports.</p><a href="reports/jmeter/html/baseline/index.html">Baseline</a> · <a href="reports/jmeter/html/normal/index.html">Normal</a> · <a href="reports/jmeter/html/higher/index.html">Higher</a></article>
+      <article class="card"><h2>Source repository</h2><p>Browse the Jenkinsfile, automation code, test plans and tracked project evidence.</p><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app">Open project on GitHub →</a></article>
+      <article class="card"><h2>Presentation and viva</h2><p>Project overview, explanation, code walkthrough and questions for the oral examination.</p><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app/tree/main/documentation">Browse documentation →</a></article>
+      <article class="card"><h2>Project downloads</h2><p>Presentation slides, test cases, traceability matrix and defect report.</p><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app/tree/main/outputs/webgoat-case52">Open project deliverables →</a></article>
+    </section>
+  </main>
+  <footer>Educational testing against the local or otherwise authorized OWASP WebGoat training application. Load results are demonstrations, not production capacity claims.</footer>
+</body></html>

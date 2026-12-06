@@ -1,0 +1,45 @@
+name: Publish project website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'reports/extent/**'
+      - 'reports/jmeter/html/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Prepare site with committed reports
+        run: |
+          mkdir -p _site/reports/extent _site/reports/jmeter
+          cp -R docs/. _site/
+          cp reports/extent/ExtentReport.html _site/reports/extent/
+          cp -R reports/jmeter/html _site/reports/jmeter/
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
