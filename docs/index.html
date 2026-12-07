@@ -9,8 +9,8 @@
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:780;letter-spacing:-.02em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#d8eee9;color:#075d56;font-weight:850}.topbar nav{display:flex;gap:22px;font-size:.92rem}.topbar nav a{color:#dceaf7;text-decoration:none;font-weight:650}.topbar nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
     .hero{background:linear-gradient(115deg,#102a43 0%,#164e78 58%,#1769aa 100%);color:#fff;padding:18px 0 56px}.hero-content{padding-top:44px;max-width:760px}.eyebrow{color:#9fe0d4;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:800}.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.045em;line-height:1.08;margin:12px 0 18px}.hero p{font-size:1.08rem;color:#dceaf7;max-width:640px;margin:0}
-    main{padding:36px 0 58px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px #19324a08}.stat strong{display:block;font-size:1.45rem;letter-spacing:-.03em}.stat span{color:var(--muted);font-size:.94rem}.overview{margin-top:28px;padding:22px 24px;background:#e9f3f4;border:1px solid #d5e9e6;border-radius:14px}.overview h2{margin:0 0 6px;font-size:1.1rem;color:#075d56}.overview p{margin:0;color:#365866}.overview strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:.88rem}
-    @media(max-width:680px){.wrap{width:min(100% - 30px,1120px)}.topbar nav{gap:12px}.topbar nav a:first-child{display:none}.hero{padding-bottom:42px}.hero-content{padding-top:32px}.summary{grid-template-columns:1fr}.stat{padding:14px 17px}.overview{padding:18px}}
+    main{padding:36px 0 58px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px #19324a08}.stat strong{display:block;font-size:1.45rem;letter-spacing:-.03em}.stat span{color:var(--muted);font-size:.94rem}.section-head{margin:36px 0 15px}.section-head h2{font-size:1.45rem;letter-spacing:-.025em;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px #19324a08;transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #19324a12}.card-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.icon{width:38px;height:38px;border-radius:11px;background:#e8f1f8;color:#155c8b;display:grid;place-items:center;font-size:1.1rem;font-weight:800}.card h3{font-size:1.12rem;margin:0}.card p{color:var(--muted);margin:8px 0 14px}.links{display:flex;flex-wrap:wrap;gap:8px 15px}.links a{color:var(--blue);font-weight:650;text-underline-offset:3px}.links a:hover{color:#0b4f82}.overview{margin-top:28px;padding:22px 24px;background:#e9f3f4;border:1px solid #d5e9e6;border-radius:14px}.overview h2{margin:0 0 6px;font-size:1.1rem;color:#075d56}.overview p{margin:0;color:#365866}.overview strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font-size:.88rem}
+    @media(max-width:680px){.wrap{width:min(100% - 30px,1120px)}.topbar nav{gap:12px}.topbar nav a:first-child{display:none}.hero{padding-bottom:42px}.hero-content{padding-top:32px}.summary{grid-template-columns:1fr}.stat{padding:14px 17px}.grid{grid-template-columns:1fr}.overview{padding:18px}}
   </style>
 </head>
 <body>
@@ -18,7 +18,7 @@
     <div class="wrap">
       <div class="topbar">
         <div class="brand"><span class="mark">W</span><span>WebGoat QA</span></div>
-        <nav aria-label="Main navigation"><a href="#project">Project</a><a href="#coverage">Coverage</a></nav>
+        <nav aria-label="Main navigation"><a href="#project">Project</a><a href="#resources">Resources</a></nav>
       </div>
       <div class="hero-content" id="project">
         <div class="eyebrow">Software testing and quality assurance</div>
@@ -32,6 +32,15 @@
       <div class="stat"><strong>6 scenarios</strong><span>Selenium with Java, TestNG and Page Objects</span></div>
       <div class="stat"><strong>1 scenario</strong><span>Cypress browser automation</span></div>
       <div class="stat"><strong>3 profiles</strong><span>JMeter performance test plans</span></div>
+    </section>
+    <section id="resources" aria-labelledby="resources-heading">
+      <div class="section-head"><h2 id="resources-heading">Project resources</h2></div>
+      <div class="grid">
+        <article class="card"><div class="card-top"><span class="icon" aria-hidden="true">✓</span><h3>Browser test report</h3></div><p>Review the saved Selenium execution report with scenario outcomes and test details.</p><div class="links"><a href="reports/extent/ExtentReport.html">Open Extent report →</a><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app/tree/main/screenshots">Browse screenshots →</a></div></article>
+        <article class="card"><div class="card-top"><span class="icon" aria-hidden="true">↗</span><h3>JMeter performance reports</h3></div><p>Explore the generated dashboards for each of the three load profiles.</p><div class="links"><a href="reports/jmeter/html/baseline/index.html">Baseline →</a><a href="reports/jmeter/html/normal/index.html">Normal →</a><a href="reports/jmeter/html/higher/index.html">Higher →</a></div></article>
+        <article class="card"><div class="card-top"><span class="icon" aria-hidden="true">CI</span><h3>Jenkins pipeline</h3></div><p>See how Jenkins checks the environment, runs the automated tests, and stores their results.</p><div class="links"><a href="jenkins-pipeline.html">Pipeline walkthrough →</a><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app/blob/main/Jenkinsfile">View Jenkinsfile →</a></div></article>
+        <article class="card"><div class="card-top"><span class="icon" aria-hidden="true">⌘</span><h3>Project source</h3></div><p>Browse the automation code, test plans, pipeline definition, and project documentation.</p><div class="links"><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app">Open the repository →</a><a href="https://github.com/Rayan-141/OWASP-WebGoat---Security-training-app/tree/main/documentation">Read the guides →</a></div></article>
+      </div>
     </section>
     <section class="overview" aria-label="Project overview"><h2>Project overview</h2><p>This project applies <strong>functional browser testing</strong> and <strong>controlled performance checks</strong> to a local WebGoat instance. The scenarios help verify key page behavior and observe how the application responds under different test loads.</p></section>
   </main>
