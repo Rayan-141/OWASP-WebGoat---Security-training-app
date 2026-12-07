@@ -40,7 +40,7 @@ The Jenkins controller's login is independent of the hosted Jenkins site. This g
 | JMeter baseline | Runs the small baseline load plan and creates its HTML dashboard | `reports/jmeter/results/baseline.jtl` and `reports/jmeter/html/baseline/` |
 | JMeter full profiles | Optional normal and higher load plans, controlled by `RUN_ALL_JMETER_PROFILES` | JTL files and HTML dashboards for normal and higher profiles |
 
-The `post { always { ... } }` section tries to publish Selenium test results and archive reports, screenshots and logs even when a stage fails. **Build Artifacts** contains files from that particular build; the committed reports in this repository are sample project evidence from local runs.
+The `post { always { ... } }` section prepares readable report pages, refreshes their `docs/reports/` website copies, publishes Selenium test results, and archives reports, screenshots and logs even when a stage fails. **Build Artifacts** contains files from that particular build. Each build's Selenium report is generated from the tests that ran in that build; adding a described TestNG test automatically adds it to later reports. The reports shown on the public project website update when the generated report changes are committed and pushed to GitHub.
 
 ## Pass, failure and troubleshooting
 

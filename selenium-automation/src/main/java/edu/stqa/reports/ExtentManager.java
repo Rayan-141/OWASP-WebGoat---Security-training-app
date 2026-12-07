@@ -18,6 +18,8 @@ public final class ExtentManager {
             ExtentSparkReporter spark = new ExtentSparkReporter(directory.resolve("ExtentReport.html").toString());
             spark.config().setDocumentTitle("WebGoat STQA Results");
             spark.config().setReportName("Selenium and TestNG Execution");
+            spark.config().setCss(Files.readString(
+                    ArtifactPaths.projectRoot().resolve("reports/styles/readability.css")));
             ExtentReports reports = new ExtentReports();
             reports.attachReporter(spark);
             reports.setSystemInfo("Application", "OWASP WebGoat (local)");

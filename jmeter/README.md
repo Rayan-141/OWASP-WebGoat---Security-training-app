@@ -22,4 +22,12 @@ jmeter -n -t jmeter/higher-load-test.jmx -l reports/jmeter/results/higher.jtl -e
 
 Create the output folders first. Do not reuse a non-empty HTML output directory; JMeter requires a fresh directory for each report.
 
+After generating the profiles you ran, return to the project root and refresh the readable reports and website copies:
+
+```sh
+node tools/postprocess_reports.js
+```
+
+The dashboard's timestamps, samples, response metrics and errors come from the newest `.jtl` file generated for that profile. The script applies larger text and spacing to each HTML dashboard and copies the latest report files into `docs/reports/` for the project website. When publishing new results to GitHub Pages, commit and push the generated `reports/` and `docs/reports/` changes.
+
 Review average and percentile response times, throughput, sample count and error percentage together. A single run on one laptop is an observation, not a statistically reliable service-level claim.

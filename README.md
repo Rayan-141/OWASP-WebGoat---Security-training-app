@@ -66,9 +66,10 @@ Use Java 21 for Maven. On this Apple Silicon Mac, Homebrew installed Java 21 wit
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export PATH="$JAVA_HOME/bin:$PATH"
 mvn -f selenium-automation/pom.xml clean test
+node tools/postprocess_reports.js
 ```
 
-The six Selenium tests create a fresh headless Chrome session per scenario. The run writes an Extent report to `reports/extent/ExtentReport.html`, screenshots to `screenshots/`, and execution messages to `logs/selenium-execution.log`.
+The six Selenium tests create a fresh headless Chrome session per scenario. Each run replaces the Extent report with the latest results, including the test scenario description, pass/fail/skip outcome, timing, and available screenshot. Add another TestNG `@Test` method with a description and it will be included automatically. The report is written to `reports/extent/ExtentReport.html`; screenshots go to `screenshots/`, and execution messages go to `logs/selenium-execution.log`. The post-processing command applies readable styling and refreshes the report copies used by the project website.
 
 Run Cypress (the project script selects Chrome):
 
@@ -80,7 +81,7 @@ env -u ELECTRON_RUN_AS_NODE npm run cy:run
 
 The `env -u` only clears an inherited setting for that Cypress command; it does not edit shell configuration. If that variable is not set on another machine, `npm run cy:run` is sufficient.
 
-JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/README.md). Actual measurements from the first run are in [`documentation/PERFORMANCE_RESULTS.md`](documentation/PERFORMANCE_RESULTS.md).
+JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/README.md). After generating fresh dashboards, run `node tools/postprocess_reports.js` to enlarge the dashboard text and refresh the website copies. Each JMeter dashboard then reflects the newest JTL results for that profile. Actual measurements from the first run are in [`documentation/PERFORMANCE_RESULTS.md`](documentation/PERFORMANCE_RESULTS.md).
 
 ## Presentation and viva materials
 

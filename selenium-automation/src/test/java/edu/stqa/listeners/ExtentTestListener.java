@@ -12,7 +12,11 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
     private static final String EXTENT_TEST = "extentTest";
     @Override
     public void onTestStart(ITestResult result) {
-        result.setAttribute(EXTENT_TEST, ExtentManager.getReports().createTest(result.getMethod().getMethodName()));
+        ExtentTest test = ExtentManager.getReports().createTest(result.getMethod().getMethodName());
+        String description = result.getMethod().getDescription();
+        if (description != null && !description.isBlank()) test.info("Scenario: " + description);
+        test.info("Test class: " + result.getTestClass().getName());
+        result.setAttribute(EXTENT_TEST, test);
     }
     @Override
     public void onTestSuccess(ITestResult result) {
@@ -27,7 +31,10 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
         if (screenshot != null) test.addScreenCaptureFromPath(screenshot.toString());
     }
     @Override
-    public void onTestSkipped(ITestResult result) { testFor(result).skip("Test skipped"); }
+    public void onTestSkipped(ITestResult result) {
+        ExtentTest test = testFor(result).skip("Test skipped");
+        if (result.getThrowable() != null) test.info("Skip reason: " + result.getThrowable().getMessage());
+    }
     @Override
     public void onFinish(ISuite suite) { ExtentManager.getReports().flush(); }
     private ExtentTest testFor(ITestResult result) {

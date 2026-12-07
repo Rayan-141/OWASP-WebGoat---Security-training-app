@@ -65,8 +65,15 @@ pipeline {
 
     post {
         always {
+            script {
+                try {
+                    sh 'node tools/postprocess_reports.js'
+                } catch (error) {
+                    echo "Report post-processing did not complete: ${error}"
+                }
+            }
             junit allowEmptyResults: true, testResults: 'selenium-automation/target/surefire-reports/*.xml'
-            archiveArtifacts allowEmptyArchive: true, artifacts: 'reports/extent/**,reports/jmeter/results/**,reports/jmeter/html/**,screenshots/**,logs/**,cypress-automation/cypress/screenshots/**'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'reports/extent/**,reports/jmeter/results/**,reports/jmeter/html/**,docs/reports/**,screenshots/**,logs/**,cypress-automation/cypress/screenshots/**'
         }
     }
 }
