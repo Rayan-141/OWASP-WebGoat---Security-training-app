@@ -19,15 +19,20 @@ public final class ScreenshotUtil {
         String lowerName = testName.toLowerCase();
         boolean registration = lowerName.contains("registration");
         boolean rejectedLogin = lowerName.contains("blanklogin") || lowerName.contains("invalidlogin");
+        boolean loginPage = lowerName.contains("appentryshowsloginpage")
+                || lowerName.contains("logincontrolsarevisible")
+                || lowerName.contains("anonymoususercannotopentrainingstartroute");
+        String safeName = testName.replaceAll("[^A-Za-z0-9._-]", "_");
         String fileName = registration ? "03-registration-form.png"
-                : rejectedLogin ? "02-login-rejected.png" : "01-login-page.png";
+                : rejectedLogin ? "02-login-rejected.png"
+                : loginPage ? "01-login-page.png" : safeName + ".png";
         Path destination = folder.resolve(fileName);
 
         BufferedImage screenshot = ImageIO.read(new ByteArrayInputStream(
                 ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES)));
         if (screenshot == null) throw new IOException("Browser did not return a readable PNG screenshot");
-        int maxWidth = registration ? 1120 : 640;
-        int maxHeight = registration ? 680 : 420;
+        int maxWidth = registration ? 1050 : loginPage || rejectedLogin ? 500 : screenshot.getWidth();
+        int maxHeight = registration ? 660 : loginPage || rejectedLogin ? 370 : screenshot.getHeight();
         int width = Math.min(maxWidth, screenshot.getWidth());
         int height = Math.min(maxHeight, screenshot.getHeight());
         BufferedImage focused = screenshot.getSubimage(0, 0, width, height);

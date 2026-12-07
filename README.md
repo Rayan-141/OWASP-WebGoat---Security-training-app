@@ -69,7 +69,7 @@ mvn -f selenium-automation/pom.xml clean test
 node tools/postprocess_reports.js
 ```
 
-The six Selenium tests create a fresh headless Chrome session per scenario. Each run replaces the Extent report with the latest results, including the test scenario description, pass/fail/skip outcome, timing, and available screenshot. Add another TestNG `@Test` method with a description and it will be included automatically. The report is written to `reports/extent/ExtentReport.html`; screenshots go to `screenshots/`, and execution messages go to `logs/selenium-execution.log`. The post-processing command applies readable styling and refreshes the report copies used by the project website.
+The six Selenium tests create a fresh headless Chrome session per scenario. Each run replaces the Extent report with the latest results, including the test scenario description, pass/fail/skip outcome, timing, and screenshot evidence. Add another TestNG `@Test` method with a description and it will be included automatically. The report is written to `reports/extent/ExtentReport.html`; the screenshots folder keeps three focused, cropped representative states (login, rejected login, and registration) instead of timestamped duplicates. Execution messages go to `logs/selenium-execution.log`. The post-processing command applies readable styling and refreshes the report and screenshot copies used by the project website.
 
 Run Cypress (the project script selects Chrome):
 

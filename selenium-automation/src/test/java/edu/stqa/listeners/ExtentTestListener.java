@@ -44,7 +44,7 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
         testFor(result).addScreenCaptureFromPath(relativeFromReport);
     }
 
-    private ExtentTest testFor(ITestResult result) {
+    private static ExtentTest testFor(ITestResult result) {
         Object existing = result.getAttribute(EXTENT_TEST);
         return existing instanceof ExtentTest test ? test
                 : ExtentManager.getReports().createTest(result.getMethod().getMethodName());
