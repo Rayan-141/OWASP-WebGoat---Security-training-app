@@ -1,6 +1,7 @@
 package edu.stqa.tests;
 
 import edu.stqa.config.WebDriverFactory;
+import edu.stqa.listeners.ExtentTestListener;
 import edu.stqa.utils.ExecutionLog;
 import edu.stqa.utils.ScreenshotUtil;
 import java.nio.file.Path;
@@ -25,6 +26,7 @@ public abstract class BaseTest {
         try {
             Path screenshot = ScreenshotUtil.capture(driver, result.getMethod().getMethodName());
             result.setAttribute("screenshotPath", screenshot.toString());
+            ExtentTestListener.attachScreenshot(result, screenshot.toString());
             LOG.info((result.isSuccess() ? "Execution" : "Failure") + " screenshot saved: " + screenshot);
         } catch (Exception exception) {
             LOG.warning("Could not capture failure screenshot: " + exception.getMessage());

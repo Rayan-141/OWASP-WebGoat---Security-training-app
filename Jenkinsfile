@@ -73,7 +73,7 @@ pipeline {
                 }
             }
             junit allowEmptyResults: true, testResults: 'selenium-automation/target/surefire-reports/*.xml'
-            archiveArtifacts allowEmptyArchive: true, artifacts: 'reports/extent/**,reports/jmeter/results/**,reports/jmeter/html/**,docs/reports/**,screenshots/**,logs/**,cypress-automation/cypress/screenshots/**'
+            archiveArtifacts allowEmptyArchive: true, artifacts: 'reports/extent/**,reports/jmeter/results/**,reports/jmeter/html/**,docs/reports/**,screenshots/**,docs/screenshots/**,logs/**,cypress-automation/cypress/screenshots/**'
         }
     }
 }

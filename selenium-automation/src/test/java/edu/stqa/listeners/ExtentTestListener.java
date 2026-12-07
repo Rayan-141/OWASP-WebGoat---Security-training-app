@@ -2,6 +2,8 @@ package edu.stqa.listeners;
 
 import com.aventstack.extentreports.ExtentTest;
 import edu.stqa.reports.ExtentManager;
+import edu.stqa.utils.ArtifactPaths;
+import java.nio.file.Path;
 import org.testng.ISuite;
 import org.testng.ISuiteListener;
 import org.testng.ITestListener;
@@ -20,15 +22,11 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
     }
     @Override
     public void onTestSuccess(ITestResult result) {
-        ExtentTest test = testFor(result).pass("Test passed");
-        Object screenshot = result.getAttribute("screenshotPath");
-        if (screenshot != null) test.addScreenCaptureFromPath(screenshot.toString());
+        testFor(result).pass("Test passed");
     }
     @Override
     public void onTestFailure(ITestResult result) {
-        ExtentTest test = testFor(result).fail(result.getThrowable());
-        Object screenshot = result.getAttribute("screenshotPath");
-        if (screenshot != null) test.addScreenCaptureFromPath(screenshot.toString());
+        testFor(result).fail(result.getThrowable());
     }
     @Override
     public void onTestSkipped(ITestResult result) {
@@ -37,6 +35,15 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
     }
     @Override
     public void onFinish(ISuite suite) { ExtentManager.getReports().flush(); }
+
+    public static void attachScreenshot(ITestResult result, String screenshotPath) {
+        Path projectRoot = ArtifactPaths.projectRoot();
+        Path screenshot = Path.of(screenshotPath).toAbsolutePath().normalize();
+        String relativeFromReport = "../../" + projectRoot.relativize(screenshot)
+                .toString().replace('\\', '/');
+        testFor(result).addScreenCaptureFromPath(relativeFromReport);
+    }
+
     private ExtentTest testFor(ITestResult result) {
         Object existing = result.getAttribute(EXTENT_TEST);
         return existing instanceof ExtentTest test ? test
