@@ -37,11 +37,15 @@ public class ExtentTestListener implements ITestListener, ISuiteListener {
     public void onFinish(ISuite suite) { ExtentManager.getReports().flush(); }
 
     public static void attachScreenshot(ITestResult result, String screenshotPath) {
+        attachScreenshot(result, screenshotPath, Path.of(screenshotPath).getFileName().toString());
+    }
+
+    public static void attachScreenshot(ITestResult result, String screenshotPath, String caption) {
         Path projectRoot = ArtifactPaths.projectRoot();
         Path screenshot = Path.of(screenshotPath).toAbsolutePath().normalize();
         String relativeFromReport = "../../" + projectRoot.relativize(screenshot)
                 .toString().replace('\\', '/');
-        testFor(result).addScreenCaptureFromPath(relativeFromReport);
+        testFor(result).addScreenCaptureFromPath(relativeFromReport, caption);
     }
 
     private static ExtentTest testFor(ITestResult result) {

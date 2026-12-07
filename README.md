@@ -69,7 +69,7 @@ mvn -f selenium-automation/pom.xml clean test
 node tools/postprocess_reports.js
 ```
 
-The six Selenium tests create a fresh headless Chrome session per scenario. Each run replaces the Extent report with the latest results, including the test scenario description, pass/fail/skip outcome, timing, and screenshot evidence. Add another TestNG `@Test` method with a description and it will be included automatically. The report is written to `reports/extent/ExtentReport.html`; the screenshots folder keeps three focused, cropped representative states (login, rejected login, and registration) instead of timestamped duplicates. Execution messages go to `logs/selenium-execution.log`. The post-processing command applies readable styling and refreshes the report and screenshot copies used by the project website.
+The six Selenium tests create a fresh headless Chrome session per scenario. Each run replaces the Extent report with the latest results, including the test scenario description, pass/fail/skip outcome, timing, and screenshot evidence. Add another TestNG `@Test` method with a description and it will be included automatically. The report is written to `reports/extent/ExtentReport.html`; the screenshots folder keeps four focused, cropped evidence states (login, entered dummy username with masked password, rejected login, and registration) instead of timestamped duplicates. Execution messages go to `logs/selenium-execution.log`. The post-processing command applies readable styling and refreshes the report and screenshot copies used by the project website.
 
 Run Cypress (the project script selects Chrome):
 
@@ -92,6 +92,7 @@ JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/R
 - [`PRESENTATION_AND_VIVA.md`](documentation/PRESENTATION_AND_VIVA.md) — detailed concepts, architecture, code locations, test flow, demo steps and 25 viva answers.
 - [`CODE_WALKTHROUGH.md`](documentation/CODE_WALKTHROUGH.md) — beginner-level walkthrough of a Selenium test and the POM code.
 - [`START_TO_FINISH_GUIDE.md`](documentation/START_TO_FINISH_GUIDE.md) — simple run commands, live demo order, pass/fail interpretation, test case explanations, file map, and plain-language terms.
+- [`MANUAL_WEBGOAT_WALKTHROUGH.md`](documentation/MANUAL_WEBGOAT_WALKTHROUGH.md) — why WebGoat is the target, step-by-step manual checks, expected results, safe dummy-credential screenshot guidance, and optional lesson exploration.
 
 ## Jenkins prerequisites
 

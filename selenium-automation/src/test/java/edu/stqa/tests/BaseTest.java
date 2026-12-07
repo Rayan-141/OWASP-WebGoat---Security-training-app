@@ -26,7 +26,8 @@ public abstract class BaseTest {
         try {
             Path screenshot = ScreenshotUtil.capture(driver, result.getMethod().getMethodName());
             result.setAttribute("screenshotPath", screenshot.toString());
-            ExtentTestListener.attachScreenshot(result, screenshot.toString());
+            ExtentTestListener.attachScreenshot(result, screenshot.toString(),
+                    "After scenario: " + result.getMethod().getMethodName());
             LOG.info((result.isSuccess() ? "Execution" : "Failure") + " screenshot saved: " + screenshot);
         } catch (Exception exception) {
             LOG.warning("Could not capture failure screenshot: " + exception.getMessage());

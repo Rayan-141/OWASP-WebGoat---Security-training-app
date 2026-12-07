@@ -1,10 +1,16 @@
 package edu.stqa.tests;
 
 import edu.stqa.config.Config;
+import edu.stqa.listeners.ExtentTestListener;
 import edu.stqa.pages.LoginPage;
 import edu.stqa.pages.RegistrationPage;
+import edu.stqa.utils.ScreenshotUtil;
+import java.io.IOException;
+import java.nio.file.Path;
 import org.openqa.selenium.By;
 import org.testng.Assert;
+import org.testng.ITestResult;
+import org.testng.Reporter;
 import org.testng.annotations.Test;
 
 /** Six stable public-page and unauthenticated-access scenarios for local WebGoat. */
@@ -36,10 +42,15 @@ public class WebGoatSmokeTests extends BaseTest {
     }
 
     @Test(description = "TC04 - invalid credentials do not open the training area")
-    public void invalidLoginDoesNotAuthenticate() {
+    public void invalidLoginDoesNotAuthenticate() throws IOException {
         LoginPage login = new LoginPage(driver());
         login.open();
-        login.signIn("stqa_invalid_user", "InvalidTestPassword123!");
+        login.enterCredentials("stqa_invalid_user", "InvalidTestPassword123!");
+        Path enteredCredentials = ScreenshotUtil.capture(driver(), "invalidLoginCredentialsEntered");
+        ITestResult result = Reporter.getCurrentTestResult();
+        ExtentTestListener.attachScreenshot(result, enteredCredentials.toString(),
+                "Before submit: test username visible; password remains masked");
+        login.submit();
         Assert.assertTrue(driver().getCurrentUrl().contains("/WebGoat/login"),
                 "Invalid test-only credentials should leave the user on the login route");
         Assert.assertTrue(login.isDisplayed(), "The login form should remain available after rejection");

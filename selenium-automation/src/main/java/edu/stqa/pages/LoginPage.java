@@ -30,8 +30,14 @@ public class LoginPage extends BasePage {
         });
     }
     public void signIn(String username, String password) {
+        enterCredentials(username, password);
+        submit();
+    }
+    public void enterCredentials(String username, String password) {
         visible(USERNAME).sendKeys(username);
         visible(PASSWORD).sendKeys(password);
+    }
+    public void submit() {
         click(SIGN_IN);
     }
     public void openRegistration() { click(REGISTER_LINK); }
