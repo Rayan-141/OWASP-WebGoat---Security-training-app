@@ -90,6 +90,7 @@ JMeter commands and interpretation guidance are in [`jmeter/README.md`](jmeter/R
 - [`Traceability-and-Results.xlsx`](outputs/webgoat-case52/Traceability-and-Results.xlsx) — requirements mapped to tests and run results.
 - [`Defect-Report.xlsx`](outputs/webgoat-case52/Defect-Report.xlsx) — defect register; no confirmed product defect was observed in the executed scope.
 - [`PRESENTATION_AND_VIVA.md`](documentation/PRESENTATION_AND_VIVA.md) — detailed concepts, architecture, code locations, test flow, demo steps and 25 viva answers.
+- [`VIVA_PREPARATION_COMPLETE.md`](documentation/VIVA_PREPARATION_COMPLETE.md) — complete answers to the provided viva question sheet, mapped to the actual implementation and evaluation marks.
 - [`CODE_WALKTHROUGH.md`](documentation/CODE_WALKTHROUGH.md) — beginner-level walkthrough of a Selenium test and the POM code.
 - [`START_TO_FINISH_GUIDE.md`](documentation/START_TO_FINISH_GUIDE.md) — simple run commands, live demo order, pass/fail interpretation, test case explanations, file map, and plain-language terms.
 - [`MANUAL_WEBGOAT_WALKTHROUGH.md`](documentation/MANUAL_WEBGOAT_WALKTHROUGH.md) — why WebGoat is the target, step-by-step manual checks, expected results, safe dummy-credential screenshot guidance, and optional lesson exploration.
