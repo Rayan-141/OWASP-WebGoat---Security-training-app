@@ -398,3 +398,162 @@ Debug method: reproduce the issue; note exact URL/input/expected/actual; inspect
 - [Selenium source](../selenium-automation/src/test/java/edu/stqa/tests/WebGoatSmokeTests.java)
 - [Jenkinsfile](../Jenkinsfile)
 
+## 18. Answers to the additional question-sheet prompts
+
+The five text attachments supplied for this preparation are identical copies of the same 18-part question list. The earlier sections answer the shared themes; this section gives direct answers for the prompts that commonly need a more specific explanation.
+
+### Case background, existing approach, and expected outcome
+
+**What is the background?** WebGoat is a teaching application designed to let learners explore web security weaknesses in a controlled environment. This assignment focuses on Software Testing and Quality Assurance (STQA), so the project evaluates selected application behavior and demonstrates automation/reporting tools around the training app.
+
+**What is the existing solution and its weakness?** A person can open WebGoat and manually inspect or repeat each step. Manual work is valuable for exploration, but takes time and can be performed inconsistently. It also does not automatically create the same structured report each time. Our automation repeats a small agreed set; it does not replace human exploratory testing.
+
+**What outcome do we expect?** For the tested version and local environment, the expected login/registration behavior is checked; the test runners show pass/fail; evidence and measurements can be reviewed; the RTM shows which assignment requirements have evidence. An outcome is scoped to the cases executed and is not a guarantee about every WebGoat feature.
+
+### Algorithm and logic questions
+
+**Which algorithms are used?** No custom search, sorting, prediction, or business algorithm is implemented. The main procedure is an arrange–act–assert test: establish a browser state, perform a user action, then compare actual state with an expected condition. JMeter schedules configured virtual users and records each HTTP sample.
+
+**Step-by-step pseudocode for a browser test:**
+
+```text
+create a clean browser
+open the WebGoat login page
+wait until the required control is visible
+perform the scenario action (for example, submit blank login)
+read the resulting URL/page state
+if the expected state is true, mark pass; otherwise mark fail
+capture evidence, log the result, and close the browser
+```
+
+For TC04, the action uses synthetic invalid credentials. Expected result is that the training route does not open and the login form remains. The assertion is the decision point; TestNG reports its outcome.
+
+**What is its complexity?** Complexity is not a meaningful performance claim for the WebGoat application here. If describing the test runner in terms of `n` scenarios, it performs each configured case once, so orchestration is approximately O(n) in number of cases. Each case also waits up to a configured timeout for UI conditions; actual browser/server response time dominates. For JMeter, the planned request count is users × iterations: 5×20=100, 20×10=200, 50×10=500. Memory/storage depends on browser sessions, concurrent threads and saved artifacts; we have not benchmarked the framework’s asymptotic resource use. Do not claim an algorithmic speedup over manual testing from these classroom measurements.
+
+**What alternative algorithms could be used?** There is no competing business algorithm to replace. The same expected-state checks could be expressed using another test runner or written as API-level checks where a stable authorized API exists. For load generation, a different scheduler or tool could be used, but it would still need a defined workload and measured results.
+
+### File-by-file code execution and syntax map
+
+The list below covers the project’s authored executable files; generated dashboard assets and third-party JMeter dashboard libraries are outputs/dependencies, not project application logic.
+
+| File | What executes / key syntax and behavior |
+|---|---|
+| `compose.yaml` | Docker Compose declaration for WebGoat; service, image, environment and port mapping describe how to start the SUT. It is configuration, not Java code. |
+| `Jenkinsfile` | Declarative Pipeline blocks: `pipeline`, `agent`, `parameters`, `options`, `environment`, `stages`, `steps`, `when`, and `post`. `sh` runs shell commands; `junit` publishes XML; `archiveArtifacts` retains files. |
+| `selenium-automation/pom.xml` | XML configuration: coordinates, properties, dependencies, and Maven plugins. Maven reads it to compile and run TestNG. |
+| `Config.java` | Static class-level `Properties`; a static initializer loads `config.properties`; try-with-resources closes the input stream; environment variables override defaults using `getOrDefault`; `Boolean.parseBoolean` and `Integer.parseInt` convert strings. |
+| `WebDriverFactory.java` | Creates `ChromeOptions`, conditionally adds headless mode, sets browser arguments, returns a new `ChromeDriver` as the `WebDriver` interface type. |
+| `BasePage.java` | Abstract parent class; `protected final` members are shared by child page classes; `WebDriverWait.until(...)` evaluates an expected condition; methods return a `WebElement` or click an element. |
+| `LoginPage.java` | `private static final By` locator constants; constructor passes shared settings to `super`; methods navigate, enter strings, submit and wait for visible controls. `try/catch` handles transient missing/stale DOM nodes during polling. |
+| `RegistrationPage.java` | Locator constants identify fields and terms. Boolean `&&` requires all expected fields; `!isSelected()` confirms consent remains unchecked. |
+| `WebGoatSmokeTests.java` | Each `@Test` method creates a page object, performs an action and uses TestNG `Assert` checks. The test description is metadata used in reports. |
+| `BaseTest.java` | `@BeforeMethod` creates a fresh browser; `@AfterMethod(alwaysRun=true)` captures evidence and closes it in `finally`, including after failures. A `null` guard avoids cleanup errors if setup did not finish. |
+| `ExtentManager.java` | Creates report directories, configures an `ExtentSparkReporter`, sets labels and system information, and exposes one report object. `static final` shares this suite-level object. |
+| `ExtentTestListener.java` | Implements TestNG listener interfaces; callbacks record start/pass/fail/skip; result attributes associate report rows to test executions; `flush()` writes the final HTML. |
+| `ArtifactPaths.java` | Resolves the repo root from an optional Java system property or current folder; `Path` APIs normalize paths instead of concatenating raw strings. |
+| `ExecutionLog.java` | Uses Java’s built-in `Logger` and `FileHandler`; creates `logs/`; formats timestamped messages. |
+| `ScreenshotUtil.java` | Captures PNG bytes from `TakesScreenshot`, chooses a stable scenario filename, reads/crops the image and writes it to the evidence folder. It throws `IOException` if image output fails. |
+| `cypress-automation/cypress.config.js` | Loads Cypress configuration; `baseUrl` comes from `WEBGOAT_BASE_URL` or local default, `specPattern` selects tests, video is disabled, and failure screenshots are enabled. |
+| `cypress-automation/cypress/e2e/login.cy.js` | JavaScript `describe` groups a suite, `it` defines a case, `cy.visit` navigates, and chained `should` assertions retry until the expected DOM state or timeout. |
+| `cypress-automation/cypress/support/e2e.js` | Cypress support entry point for shared setup; currently no additional project behavior is needed there. |
+| `cypress-automation/package.json` | Defines the npm package, pinned Cypress development dependency, and `cy:run`/`cy:open` commands. `npm ci` installs versions from the lockfile. |
+| `selenium-automation/testng.xml` | Selects the TestNG suite/class and registers `ExtentTestListener`; `parallel=false` keeps execution sequential. |
+| `selenium-automation/src/test/resources/config.properties` | Default base URL, headless browser setting and explicit wait timeout. Environment variables can override supported values in `Config.java`. |
+| `jmeter/*.jmx` | XML plans describe HTTP sampler, thread group (users/ramp-up/loops), and result settings. JMeter interprets each plan; these are declarative test definitions, not Java source. |
+| `tools/postprocess_reports.js` | Node script applies report readability CSS, labels JMeter profile pages, and copies generated reports/screenshots into the static `docs/` publication tree; it does not run the tests itself. |
+
+**How do the source files call one another?** Maven/Surefire discovers TestNG tests. `WebGoatSmokeTests` extends `BaseTest`. Setup asks `WebDriverFactory` for a driver. The test creates `LoginPage`/`RegistrationPage`; those extend `BasePage`. Assertions use TestNG. `ExtentTestListener` listens to outcomes, `ExtentManager` owns report configuration, and `ScreenshotUtil`, `ExecutionLog`, and `ArtifactPaths` handle evidence. Cypress and JMeter are separate executable tracks, coordinated by a human or Jenkins pipeline.
+
+**Which file runs first?** There is no single application `main()` method. Start WebGoat through `compose.yaml`; then run Maven, Cypress or JMeter as needed. In Jenkins, stages are executed in the order written in `Jenkinsfile`. For Selenium, Maven/Surefire starts TestNG, then TestNG invokes setup and each test method.
+
+### Programming fundamentals, operators, and control flow
+
+- **Variable/type:** `WebDriver driver` means the variable `driver` holds an object that implements the WebDriver interface. `String` stores text, `int` stores an integer, and `boolean` stores true/false.
+- **Assignment:** `driver = WebDriverFactory.createChrome()` stores the returned browser object in the variable.
+- **Method:** `open()` is a named block of behavior; a method may receive parameters and may return a value such as `boolean` or `Path`.
+- **Class/object:** `LoginPage` is a class; `new LoginPage(driver())` creates an object with a browser reference.
+- **Access modifiers:** `private` restricts use to the class, `protected` permits subclasses/package access, `public` exposes a method/type.
+- **`static`:** member belongs to the class, not each object; used for configuration/report helpers and locator constants.
+- **`final`:** reference/value cannot be reassigned after initialization; used for constants and shared references.
+- **`if`:** conditionally adds headless browser option or chooses screenshot names based on test name.
+- **`&&`:** logical AND; every condition must be true. `||` means OR; either condition may be true. `!` means NOT.
+- **`try/catch/finally`:** attempt an operation, handle an expected exception, and always run cleanup in `finally`.
+- **`return`:** returns a result to the caller and ends that method path.
+- **`for`/loops:** the project’s scenario execution and JMeter loops are primarily configured by frameworks; no custom business loop is central to the test logic.
+- **Arrays/collections:** not central to scenario code; Java libraries internally use collections. File paths and report data are handled through Java APIs.
+- **Imports/packages:** `package edu.stqa...` names a namespace; `import` lets source use Selenium/TestNG/JDK types by short name. Maven resolves external libraries declared in `pom.xml`.
+- **Exceptions:** checked `IOException` is declared/caught for file operations. Selenium exceptions can occur when a page changes; the visibility polling catches transient lookup exceptions and eventually times out if the condition never succeeds.
+
+### Architecture and technology comparison answers
+
+| Choice | Difference from alternative | Why this project uses it | What changes if removed/replaced |
+|---|---|---|---|
+| Selenium + TestNG | Java ecosystem; TestNG lifecycle/listeners differ from Cypress or JUnit | Six required Java/POM checks and reporting integration | Removing Selenium loses the six browser checks; replacing runner requires porting setup/listeners/assertions |
+| Cypress | Integrated JS browser runner; this repo uses it for one independent check | Explicit rubric asks for a Cypress scenario | Removing it misses that deliverable; a different framework would not satisfy the specific rubric as written |
+| JMeter | Thread-based HTTP load plans and generated dashboards | Explicit requirement for three JMeter scenarios | Removing it loses load measurement; k6/Gatling can measure load but need plan migration and may not meet exact tool requirement |
+| Jenkins | Self-hosted CI server with declarative pipeline | Required CI/CD integration artifact | Pipeline could be migrated to GitHub Actions, but then Jenkins rubric requirement is not demonstrated |
+| Docker Compose | Runs a local containerized target | Consistent local WebGoat setup | Without it, target installation/configuration becomes manual and less repeatable |
+| ExtentReports | Custom HTML reporting for TestNG | Easy scenario-level result/evidence review | Native Surefire output remains, but linked screenshot/report UX is reduced; Allure is an alternative |
+| Maven | XML build configuration and standard lifecycle | Widely used Java build, project dependencies | Gradle could build the same code, but configuration and CI commands change |
+
+An architecture alternative is a single Playwright suite, a separate API suite, or tests in a cloud/browser grid. Those can improve speed, browser coverage or API-level precision, but would require a different implementation and do not automatically meet the specified Selenium/Cypress/JMeter/Jenkins deliverables. Removing a component reduces the corresponding coverage/evidence rather than making another component perform the same job automatically.
+
+### Data management and API questions
+
+**How is data stored/retrieved/updated/deleted?** Our test artifacts are files: Extent HTML, PNG, log, JTL CSV-like samples, and JMeter HTML dashboards. Test code creates or replaces selected generated report files; it does not perform application database CRUD. WebGoat owns its internal state. This repo has no database schema, database driver, SQL query, primary key, foreign key, or project-owned record relationship.
+
+**What API calls are used?** Selenium WebDriver methods such as `get`, `findElement`, `sendKeys`, and `click` are automation API calls to control Chrome. The browser then makes normal HTTP requests to WebGoat. JMeter’s HTTP sampler performs `GET /WebGoat/login`. There is no custom REST API client in the project.
+
+### Short answers for remaining viva prompts
+
+**What if invalid input is entered?** TC03 submits empty fields; TC04 submits a synthetic invalid username/password. The expected state is unauthenticated, with login page available. We do not use a valid personal account.
+
+**How is the expected output verified?** TestNG/Cypress assertions check URL, title, visibility and consent state. JMeter checks and records response samples; reviewers inspect status/error rate and timing. Jenkins reports runner output and archived evidence.
+
+**How do you demonstrate the “algorithm”?** Pick TC04 and narrate Arrange (open login), Act (enter dummy invalid values and submit), Assert (still on login and controls visible), Evidence (screenshot/report row). There is no numeric algorithm output to visualize.
+
+**How do you demonstrate database operations?** State that the QA project has no database operations; show the report/JTL artifacts instead. Do not invent a database demo.
+
+**Can it work without Jenkins?** Yes, each tool can be run locally using commands in Section 12. Jenkins is required for the pipeline deliverable and centralized repeatable execution, not for the test code’s local execution.
+
+**Can it work without Docker?** The test tools can work if a compatible WebGoat instance is running elsewhere and the base URL is configured. Docker Compose is the repeatable local startup path included here.
+
+**Can it work without ExtentReports?** Tests still can run and TestNG/Surefire still provide results, but the configured Extent HTML view and screenshot links would be lost unless replaced.
+
+**Can it work without JMeter?** Functional browser tests still run, but the performance-testing deliverable would be absent.
+
+## 19. Presentation outline and spoken rehearsal
+
+Use roughly 7 slides for a short presentation, then perform the live demo. Adjust timing to the panel’s instructions.
+
+| Slide | Show | Suggested explanation |
+|---|---|---|
+| 1. Title and case | Case Study 52, project title | “This is an STQA automation framework around the OWASP WebGoat training application.” |
+| 2. Problem and objectives | Repeated manual checks and rubric | “Manual checks are useful but repetitive. We automate a defined subset and preserve evidence.” |
+| 3. Architecture | Diagram from Section 3 | “Docker runs the target; Selenium/Cypress drive browser checks; JMeter sends HTTP load; reports and Jenkins organize results.” |
+| 4. Test design | TC01–TC06, CY01, JT01–JT03 | Explain inputs and expected behavior without claiming broader coverage. |
+| 5. Implementation | POM and folder/file map | Show `WebGoatSmokeTests` delegates browser mechanics to `LoginPage`; report listener captures outcomes. |
+| 6. Results and quality artifacts | Extent, one JMeter dashboard, RTM, defect register | Explain what each proves and the limitations of one local run. |
+| 7. Pipeline, limits, future work | Jenkinsfile and future scope | Explain the pipeline stages and agent requirement; state exactly whether a live Jenkins build is available. |
+
+### 60-second opening speech
+
+“Good morning. My project is a Software Testing and Quality Assurance framework for OWASP WebGoat Case Study 52. WebGoat is an intentionally vulnerable security training application, and I run it locally as the system under test. I use Selenium with Java, TestNG and Page Object Model for six browser scenarios, Cypress for one separate browser scenario, and JMeter for three controlled HTTP load profiles. ExtentReports, screenshots, logs, a defect register and a traceability matrix preserve evidence. A Jenkinsfile defines the stages to repeat and archive these checks when Jenkins has a suitable agent. The project focuses on selected behavior and classroom-scale measurements; it is not a full security audit or a production capacity certification.”
+
+### Final panel question: “What is the key result?”
+
+“The key result is a repeatable, evidence-based QA demonstration that covers the assignment’s four tools. It shows how requirements become test cases, how assertions determine pass/fail, and how results can be retained. Its limitation is the size of the tested scope, so further authenticated, browser, accessibility, and performance scenarios are natural next steps.”
+
+## 20. Checklist before the viva
+
+- [ ] Start WebGoat and confirm the login page is reachable locally.
+- [ ] Make sure Java/Maven, Node/npm, Chrome, and JMeter are available on the demo machine.
+- [ ] Decide whether tests will run live or saved reports will be shown; describe which is which.
+- [ ] Run the tools before the presentation if practical and inspect report timestamps/results.
+- [ ] Open the Extent report, JMeter dashboard, Jenkinsfile, RTM, defect report, and screenshots in advance.
+- [ ] Keep invalid credential examples synthetic and the password masked.
+- [ ] Explain that the database belongs to WebGoat and is not queried by this test repository.
+- [ ] Explain the difference between a test failure and a confirmed product defect.
+- [ ] Do not claim a Jenkins build, latest test pass, or capacity result unless you can show its actual output.
+- [ ] Close with tested scope, limitations, and a realistic next improvement.
+
