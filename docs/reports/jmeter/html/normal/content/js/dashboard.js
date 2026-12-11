@@ -187,7 +187,7 @@ $(document).ready(function() {
     }, [[0, 0]], 3);
 
     // Create statistics table
-    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 200, 0, 0.0, 18.975000000000016, 3, 454, 9.0, 45.50000000000003, 66.74999999999994, 175.50000000000045, 10.559662090813093, 22.01648297254488, 1.3612064413938754], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET WebGoat login", 200, 0, 0.0, 18.975000000000016, 3, 454, 9.0, 45.50000000000003, 66.74999999999994, 175.50000000000045, 10.559662090813093, 22.01648297254488, 1.3612064413938754], "isController": false}]}, function(index, item){
+    createTable($("#statisticsTable"), {"supportsControllersDiscrimination": true, "overall": {"data": ["Total", 200, 0, 0.0, 7.799999999999999, 3, 66, 5.0, 13.0, 24.94999999999999, 62.87000000000012, 10.477787091366304, 21.845776796940484, 1.3506522422464375], "isController": false}, "titles": ["Label", "#Samples", "FAIL", "Error %", "Average", "Min", "Max", "Median", "90th pct", "95th pct", "99th pct", "Transactions/s", "Received", "Sent"], "items": [{"data": ["GET WebGoat login", 200, 0, 0.0, 7.799999999999999, 3, 66, 5.0, 13.0, 24.94999999999999, 62.87000000000012, 10.477787091366304, 21.845776796940484, 1.3506522422464375], "isController": false}]}, function(index, item){
         switch(index){
             // Errors pct
             case 3:
