@@ -2,6 +2,16 @@
 
 This is the short path for building, running, demonstrating, and explaining the project. Use [PRESENTATION_AND_VIVA.md](PRESENTATION_AND_VIVA.md) for the full topic notes and viva answers, and [CODE_WALKTHROUGH.md](CODE_WALKTHROUGH.md) when you want to explain Java syntax line by line.
 
+## One-command full run
+
+From the repository root, run:
+
+```sh
+./run-project.sh
+```
+
+This starts WebGoat, waits for it to respond, runs Selenium, Cypress, and the three JMeter plans, then refreshes the reports. It prints a summary and report paths at the end. Required tools must be installed first: Docker Desktop, Java 21, Maven, Node/npm, Chrome, and JMeter. Old raw JMeter result files are kept in the local `reports/jmeter/archive/`; generated HTML dashboards are regenerated. Jenkins remains a separate CI demonstration requiring a configured Jenkins agent/job.
+
 ## 1. What the project is
 
 The case study is OWASP WebGoat, a deliberately vulnerable application for security training. Our project is a **software quality assurance test framework around a local WebGoat instance**. We check selected login and registration behavior, run small local HTTP load profiles, and save evidence so another person can repeat and review the checks.

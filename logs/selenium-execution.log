@@ -232,3 +232,183 @@ Dec 11, 2026 11:39:29 AM edu.stqa.tests.BaseTest stopBrowser
 INFO: Failure screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
 Dec 11, 2026 11:39:29 AM edu.stqa.tests.BaseTest stopBrowser
 INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms
+Dec 11, 2026 11:48:20 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:23 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:48:23 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for anonymousUserCannotOpenTrainingStartRoute
+Dec 11, 2026 11:48:25 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:25 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:48:25 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for appEntryShowsLoginPage
+Dec 11, 2026 11:48:27 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:28 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:48:28 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for blankLoginDoesNotAuthenticate
+Dec 11, 2026 11:48:29 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:30 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:48:30 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for invalidLoginDoesNotAuthenticate
+Dec 11, 2026 11:48:33 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:33 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:48:33 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for loginControlsAreVisible
+Dec 11, 2026 11:48:34 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:48:35 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
+Dec 11, 2026 11:48:36 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms
+Dec 11, 2026 11:51:26 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:27 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:51:28 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for anonymousUserCannotOpenTrainingStartRoute
+Dec 11, 2026 11:51:29 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:29 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:51:29 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for appEntryShowsLoginPage
+Dec 11, 2026 11:51:31 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:31 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:51:31 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for blankLoginDoesNotAuthenticate
+Dec 11, 2026 11:51:33 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:34 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:51:34 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for invalidLoginDoesNotAuthenticate
+Dec 11, 2026 11:51:36 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:36 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:51:36 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for loginControlsAreVisible
+Dec 11, 2026 11:51:38 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:51:39 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
+Dec 11, 2026 11:51:39 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms
+Dec 11, 2026 11:59:20 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:23 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:59:23 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for anonymousUserCannotOpenTrainingStartRoute
+Dec 11, 2026 11:59:25 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:26 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:59:26 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for appEntryShowsLoginPage
+Dec 11, 2026 11:59:28 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:29 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:59:29 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for blankLoginDoesNotAuthenticate
+Dec 11, 2026 11:59:30 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:31 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 11:59:31 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for invalidLoginDoesNotAuthenticate
+Dec 11, 2026 11:59:32 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:33 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 11:59:33 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for loginControlsAreVisible
+Dec 11, 2026 11:59:34 AM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 11:59:35 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
+Dec 11, 2026 11:59:35 AM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms
+Dec 11, 2026 12:02:11 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:13 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:02:13 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for anonymousUserCannotOpenTrainingStartRoute
+Dec 11, 2026 12:02:15 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:16 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:02:16 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for appEntryShowsLoginPage
+Dec 11, 2026 12:02:18 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:19 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 12:02:19 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for blankLoginDoesNotAuthenticate
+Dec 11, 2026 12:02:22 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:23 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 12:02:23 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for invalidLoginDoesNotAuthenticate
+Dec 11, 2026 12:02:25 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:26 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:02:26 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for loginControlsAreVisible
+Dec 11, 2026 12:02:30 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:02:31 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
+Dec 11, 2026 12:02:31 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms
+Dec 11, 2026 12:10:21 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:10:23 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:10:24 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for anonymousUserCannotOpenTrainingStartRoute
+Dec 11, 2026 12:10:27 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:10:28 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:10:28 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for appEntryShowsLoginPage
+Dec 11, 2026 12:10:30 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:10:35 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 12:10:35 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for blankLoginDoesNotAuthenticate
+Dec 11, 2026 12:10:39 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:10:47 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/02-login-rejected.png
+Dec 11, 2026 12:10:47 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for invalidLoginDoesNotAuthenticate
+Dec 11, 2026 12:10:53 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:10:55 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/01-login-page.png
+Dec 11, 2026 12:10:55 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for loginControlsAreVisible
+Dec 11, 2026 12:10:57 PM edu.stqa.tests.BaseTest startBrowser
+INFO: Started a fresh Chrome session
+Dec 11, 2026 12:11:00 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Execution screenshot saved: /Users/apple/Desktop/OWASP WebGoat Security training app/screenshots/04-registration-form.png
+Dec 11, 2026 12:11:00 PM edu.stqa.tests.BaseTest stopBrowser
+INFO: Closed Chrome session for registrationFormIsAvailableWithoutAcceptingTerms

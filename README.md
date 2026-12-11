@@ -43,6 +43,16 @@ curl -I http://127.0.0.1:8090/WebGoat/
 
 An HTTP redirect to the login page is a normal response.
 
+## Run the complete project with one command
+
+For the full local demonstration, including WebGoat startup, all six Selenium cases, the Cypress case, all three JMeter profiles, and report refresh, run this once from the project folder:
+
+```sh
+./run-project.sh
+```
+
+The launcher checks/starts Docker Desktop on macOS, waits for WebGoat, runs the test groups, keeps old raw JMeter result files in a local archive, regenerates the dashboards, and prints report locations. It requires Java 21, Maven, Node/npm, Chrome, and JMeter. Keep WebGoat local; the higher profile creates 50 virtual users. Jenkins remains the CI version and requires a configured Jenkins agent/job.
+
 ## Technology plan
 
 | Tool | Role |
